@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carmel Pro Handyman | Trusted Handyman Repairs in Carmel, Indiana</title>
+<meta name="description" content="Carmel Pro Handyman fixes plumbing, electrical, drywall, doors, mounting and home maintenance jobs with upfront pricing and a 1-year workmanship warranty. Get a free estimate.">
+<meta name="theme-color" content="#0B1F38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F59E0B'/%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%230B1F38' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carmel Pro Handyman">
+<meta property="og:title" content="Carmel Pro Handyman | Repairs Done Right the First Time">
+<meta property="og:description" content="Upfront pricing, on-time service, and a 1-year workmanship warranty. Get a free estimate for your repair list.">
+<meta property="og:url" content="https://carmelprohandyman.com/">
+<!-- Add once you have a 1200x630 image hosted: <meta property="og:image" content="https://carmelprohandyman.com/og.jpg"> -->
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* FAQ smooth expand */
+  .faq-panel { display: grid; grid-template-rows: 0fr; visibility: hidden;
+    transition: grid-template-rows .3s ease, visibility 0s linear .3s; }
+  .faq-item.is-open .faq-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
+  .faq-panel > div { overflow: hidden; }
+  .faq-icon { transition: transform .3s ease; }
+  .faq-item.is-open .faq-icon { transform: rotate(45deg); }
+
+  /* Hero repair list: items get crossed off once on load */
+  .strike { position: relative; display: inline-block; }
+  .strike::after { content: ""; position: absolute; left: 0; top: 52%; height: 2px; width: 100%;
+    background: var(--color-accent); transform: scaleX(0); transform-origin: left; animation: cross .5s ease forwards; animation-delay: var(--d, .6s); }
+  .tick { opacity: 0; transform: scale(.6); animation: pop .3s ease forwards; animation-delay: var(--d, .6s); }
+  @keyframes cross { to { transform: scaleX(1); } }
+  @keyframes pop { to { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .strike::after { animation: none; transform: scaleX(1); }
+    .tick { animation: none; opacity: 1; transform: none; }
+    .faq-panel, .faq-icon { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="bg-page font-sans text-main antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent">Skip to main content</a>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 border-b border-line-dark header-glass backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8" aria-label="Main">
+    <a href="#top" class="flex items-center gap-2.5 font-display text-lg font-bold text-on-dark">
+      <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent text-on-accent" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 15 2 2 4-4"/></svg>
+      </span>
+      Carmel Pro Handyman
+    </a>
+
+    <ul class="hidden items-center gap-8 text-[0.95rem] font-medium text-on-dark-muted md:flex">
+      <li><a class="hover:text-accent-hover" href="#services">Services</a></li>
+      <li><a class="hover:text-accent-hover" href="#process">How it works</a></li>
+      <li><a class="hover:text-accent-hover" href="#faq">FAQ</a></li>
+      <li><a class="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover" href="#quote">Free estimate</a></li>
+    </ul>
+
+    <button id="menuBtn" type="button" class="grid h-11 w-11 place-items-center rounded-lg text-on-dark hover:bg-dark-hover md:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg id="iconOpen" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg id="iconClose" viewBox="0 0 24 24" class="hidden h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </nav>
+
+  <div id="mobileMenu" class="hidden border-t border-line-dark bg-dark md:hidden">
+    <ul class="mx-auto flex max-w-6xl flex-col px-5 py-3 text-base font-medium text-on-dark sm:px-8">
+      <li><a class="block rounded-lg px-3 py-3 hover:bg-dark-hover" href="#services">Services</a></li>
+      <li><a class="block rounded-lg px-3 py-3 hover:bg-dark-hover" href="#process">How it works</a></li>
+      <li><a class="block rounded-lg px-3 py-3 hover:bg-dark-hover" href="#faq">FAQ</a></li>
+      <li><a class="block rounded-lg px-3 py-3 hover:bg-dark-hover" href="tel:+13175550199">Call (317) 555-0199</a></li>
+      <li class="py-2"><a class="block rounded-lg bg-accent px-3 py-3 text-center font-semibold text-on-accent" href="#quote">Get my free estimate</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="top" class="bg-dark text-on-dark">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
+    <div>
+      <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+        Trusted Handyman Repairs Done Right the First Time.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-on-dark-muted sm:text-xl">
+        We show up on time, protect your home, and cross off your repair list without surprise fees.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="#quote" class="rounded-xl bg-accent px-7 py-4 text-center text-lg font-bold text-on-accent shadow-lg hover:bg-accent-hover">Get My Free Estimate</a>
+        <a href="tel:+13175550199" class="rounded-xl border-2 border-on-dark-muted px-7 py-4 text-center text-lg font-semibold text-on-dark hover:border-accent-hover hover:text-accent-hover">Call (317) 555-0199</a>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-2 text-[0.95rem] font-medium text-on-dark-muted">
+        <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent"></span>Upfront pricing</li>
+        <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent"></span>Fully insured</li>
+        <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent"></span>1-year workmanship warranty</li>
+      </ul>
+    </div>
+
+    <!-- Repair list card -->
+    <div class="rounded-2xl bg-surface p-7 text-main shadow-2xl sm:p-9" role="img" aria-label="Example repair list with most items crossed off">
+      <p class="font-display text-xl font-bold text-heading">Your repair list</p>
+      <ul class="mt-5 divide-y divide-line text-lg">
+        <li class="flex items-center gap-3 py-3.5"><span class="tick grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent" style="--d:.7s"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="strike text-muted" style="--d:.7s">Fix dripping kitchen faucet</span></li>
+        <li class="flex items-center gap-3 py-3.5"><span class="tick grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent" style="--d:1.2s"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="strike text-muted" style="--d:1.2s">Patch hallway drywall</span></li>
+        <li class="flex items-center gap-3 py-3.5"><span class="tick grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent" style="--d:1.7s"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="strike text-muted" style="--d:1.7s">Mount TV into studs</span></li>
+        <li class="flex items-center gap-3 py-3.5"><span class="tick grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent" style="--d:2.2s"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="strike text-muted" style="--d:2.2s">Replace sticking door hinges</span></li>
+      </ul>
+      <p class="mt-4 rounded-lg bg-page ring-1 ring-inset ring-line px-4 py-3 text-[0.95rem] text-main">Bundle small jobs into one visit and cross them all off together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA (confirm these towns match where you actually work) -->
+<section aria-label="Service area" class="border-b border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 sm:px-8 md:flex-row md:items-center md:gap-8">
+    <p class="font-display text-lg font-bold text-heading">Serving Carmel and nearby communities</p>
+    <ul class="flex flex-wrap gap-2 text-[0.95rem] font-medium text-main">
+      <li class="rounded-full bg-page ring-1 ring-inset ring-line px-4 py-1.5">Carmel</li>
+      <li class="rounded-full bg-page ring-1 ring-inset ring-line px-4 py-1.5">Westfield</li>
+      <li class="rounded-full bg-page ring-1 ring-inset ring-line px-4 py-1.5">Fishers</li>
+      <li class="rounded-full bg-page ring-1 ring-inset ring-line px-4 py-1.5">Noblesville</li>
+      <li class="rounded-full bg-page ring-1 ring-inset ring-line px-4 py-1.5">Zionsville</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="bg-page py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">Core handyman services</h2>
+      <p class="mt-4 text-lg text-main">The everyday repairs that pile up on a to-do list, handled by one reliable team.</p>
+    </div>
+
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <li class="rounded-2xl border border-line bg-surface p-7">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark text-accent" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <h3 class="mt-5 font-display text-xl font-bold text-heading">Plumbing</h3>
+        <p class="mt-2 text-main">Stop annoying leaks, running toilets, and dripping faucets before they cause expensive water damage.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-surface p-7">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark text-accent" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <h3 class="mt-5 font-display text-xl font-bold text-heading">Electrical</h3>
+        <p class="mt-2 text-main">Upgrade outdated light fixtures, ceiling fans, and outlets safely without risking sparks or tripped breakers.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-surface p-7">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark text-accent" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg></span>
+        <h3 class="mt-5 font-display text-xl font-bold text-heading">Carpentry &amp; Drywall</h3>
+        <p class="mt-2 text-main">Patch unsightly wall holes and repair damaged trim so your rooms look clean and finished again.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-surface p-7">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark text-accent" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <h3 class="mt-5 font-display text-xl font-bold text-heading">Doors &amp; Hardware</h3>
+        <p class="mt-2 text-main">Fix sticking doors, broken locks, and squeaky hinges so every entryway closes smoothly and secures your home.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-surface p-7">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark text-accent" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <h3 class="mt-5 font-display text-xl font-bold text-heading">Mounting &amp; Installations</h3>
+        <p class="mt-2 text-main">Hang heavy TVs, shelves, and artwork securely into studs so nothing pulls out of your walls.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-surface p-7">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark text-accent" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+        <h3 class="mt-5 font-display text-xl font-bold text-heading">Home Maintenance</h3>
+        <p class="mt-2 text-main">Stay ahead of seasonal wear with caulking, weatherstripping, and routine fixes that protect your property value.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="bg-surface py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <h2 class="font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">How it works</h2>
+    <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+      <li class="relative border-t-4 border-accent pt-6">
+        <span class="font-display text-5xl font-extrabold text-line-strong" aria-hidden="true">1</span>
+        <h3 class="mt-2 font-display text-xl font-bold text-heading">Tell Us What Needs Fixing</h3>
+        <p class="mt-3 text-main">Fill out our quick form or call us with your repair list. Feel free to send photos so we understand the exact scope.</p>
+      </li>
+      <li class="relative border-t-4 border-accent pt-6">
+        <span class="font-display text-5xl font-extrabold text-line-strong" aria-hidden="true">2</span>
+        <h3 class="mt-2 font-display text-xl font-bold text-heading">Get a Clear, Upfront Quote</h3>
+        <p class="mt-3 text-main">We review your list and provide honest pricing before picking up a single tool—no hidden charges or vague ranges.</p>
+      </li>
+      <li class="relative border-t-4 border-accent pt-6">
+        <span class="font-display text-5xl font-extrabold text-line-strong" aria-hidden="true">3</span>
+        <h3 class="mt-2 font-display text-xl font-bold text-heading">Relax While We Complete the Work</h3>
+        <p class="mt-3 text-main">Your technician arrives on schedule, finishes the job cleanly, and leaves your home spotless.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-page py-20 sm:py-28">
+  <div class="mx-auto max-w-3xl px-5 sm:px-8">
+    <h2 class="font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">Frequently asked questions</h2>
+    <div class="mt-10 space-y-3" id="faqList">
+      <!-- items injected below as static markup -->
+      <div class="faq-item rounded-xl border border-line bg-surface">
+        <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-bold text-heading" aria-expanded="false" aria-controls="faq1" id="faqb1">Do you charge by the hour or by the project?<svg class="faq-icon h-5 w-5 shrink-0 text-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
+        <div class="faq-panel" id="faq1" role="region" aria-labelledby="faqb1"><div><p class="px-6 pb-6 text-main">We provide flat-rate project quotes whenever possible so you know the exact cost upfront. For complex troubleshooting or open-ended punch lists, we clearly explain our hourly rate before starting.</p></div></div>
+      </div>
+      <div class="faq-item rounded-xl border border-line bg-surface">
+        <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-bold text-heading" aria-expanded="false" aria-controls="faq2" id="faqb2">Are you licensed and insured to work in my home?<svg class="faq-icon h-5 w-5 shrink-0 text-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
+        <div class="faq-panel" id="faq2" role="region" aria-labelledby="faqb2"><div><p class="px-6 pb-6 text-main">Yes. Carmel Pro Handyman carries full general liability insurance to protect your property, and all work meets local Carmel and Indiana building codes.</p></div></div>
+      </div>
+      <div class="faq-item rounded-xl border border-line bg-surface">
+        <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-bold text-heading" aria-expanded="false" aria-controls="faq3" id="faqb3">Can I combine several small repairs into one visit?<svg class="faq-icon h-5 w-5 shrink-0 text-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
+        <div class="faq-panel" id="faq3" role="region" aria-labelledby="faqb3"><div><p class="px-6 pb-6 text-main">Yes—and it saves you money. Bundle your leaky faucet, drywall patch, and TV mounting into a single half-day or full-day booking.</p></div></div>
+      </div>
+      <div class="faq-item rounded-xl border border-line bg-surface">
+        <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-bold text-heading" aria-expanded="false" aria-controls="faq4" id="faqb4">Do I need to buy the materials and parts ahead of time?<svg class="faq-icon h-5 w-5 shrink-0 text-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
+        <div class="faq-panel" id="faq4" role="region" aria-labelledby="faqb4"><div><p class="px-6 pb-6 text-main">If you already bought a specific faucet, fan, or lock, we will gladly install it. Otherwise, we can supply standard hardware and materials and include them transparently on your estimate.</p></div></div>
+      </div>
+      <div class="faq-item rounded-xl border border-line bg-surface">
+        <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-bold text-heading" aria-expanded="false" aria-controls="faq5" id="faqb5">What happens if I am not satisfied with a repair?<svg class="faq-icon h-5 w-5 shrink-0 text-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
+        <div class="faq-panel" id="faq5" role="region" aria-labelledby="faqb5"><div><p class="px-6 pb-6 text-main">Every job is backed by our 1-year workmanship warranty. If something we repaired fails or isn't right, we come back and fix it at no cost to you.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section id="quote" class="bg-dark py-20 text-on-dark sm:py-28">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Request your free quote</h2>
+      <p class="mt-4 text-lg text-on-dark-muted">Send us your repair list and we'll reply with clear, upfront pricing.</p>
+      <p class="mt-8 text-on-dark-muted">Prefer to talk?</p>
+      <a href="tel:+13175550199" class="mt-1 inline-block font-display text-2xl font-bold text-accent hover:text-accent-hover">(317) 555-0199</a>
+      <p class="mt-10 max-w-sm border-l-4 border-accent pl-4 text-[0.95rem] text-on-dark-muted">Your information stays strictly private. We only use your details to send your estimate and schedule your repair—never for spam or third-party lists.</p>
+    </div>
+
+    <div class="rounded-2xl bg-surface p-6 text-main shadow-2xl sm:p-9">
+      <form id="quoteForm" novalidate class="space-y-5">
+        <!-- Honeypot: real visitors never see or fill this; bots often do -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <div>
+          <label for="name" class="block text-sm font-semibold text-heading">Full Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="First &amp; Last Name" class="field mt-1.5 w-full rounded-lg border border-line-strong px-4 py-3 text-base placeholder:text-muted focus:border-accent" aria-describedby="name-err">
+          <p id="name-err" class="err mt-1.5 hidden text-sm font-medium text-error"></p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="phone" class="block text-sm font-semibold text-heading">Phone Number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(317) 555-0123" class="field mt-1.5 w-full rounded-lg border border-line-strong px-4 py-3 text-base placeholder:text-muted focus:border-accent" aria-describedby="phone-err">
+            <p id="phone-err" class="err mt-1.5 hidden text-sm font-medium text-error"></p>
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-semibold text-heading">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" class="field mt-1.5 w-full rounded-lg border border-line-strong px-4 py-3 text-base placeholder:text-muted focus:border-accent" aria-describedby="email-err">
+            <p id="email-err" class="err mt-1.5 hidden text-sm font-medium text-error"></p>
+          </div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="zip" class="block text-sm font-semibold text-heading">Property ZIP Code</label>
+            <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g., 46032 or 46033" class="field mt-1.5 w-full rounded-lg border border-line-strong px-4 py-3 text-base placeholder:text-muted focus:border-accent" aria-describedby="zip-err">
+            <p id="zip-err" class="err mt-1.5 hidden text-sm font-medium text-error"></p>
+          </div>
+          <div>
+            <label for="timing" class="block text-sm font-semibold text-heading">Preferred Timing</label>
+            <select id="timing" name="timing" class="field mt-1.5 w-full rounded-lg border border-line-strong bg-surface px-4 py-3 text-base focus:border-accent" aria-describedby="timing-err">
+              <option value="">As soon as possible / This week / Flexible</option>
+              <option>As soon as possible</option>
+              <option>This week</option>
+              <option>Flexible</option>
+            </select>
+            <p id="timing-err" class="err mt-1.5 hidden text-sm font-medium text-error"></p>
+          </div>
+        </div>
+        <div>
+          <label for="details" class="block text-sm font-semibold text-heading">What Can We Help With?</label>
+          <textarea id="details" name="details" rows="5" placeholder="Describe your repairs or paste your to-do list here..." class="field mt-1.5 w-full rounded-lg border border-line-strong px-4 py-3 text-base placeholder:text-muted focus:border-accent" aria-describedby="details-err"></textarea>
+          <p id="details-err" class="err mt-1.5 hidden text-sm font-medium text-error"></p>
+        </div>
+        <p id="formError" class="hidden rounded-lg bg-error-bg px-4 py-3 text-sm font-medium text-error" role="alert"></p>
+        <button id="submitBtn" type="submit" class="w-full rounded-xl bg-accent px-7 py-4 text-lg font-bold text-on-accent hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70">Request My Quote</button>
+        <p class="text-center text-sm text-muted">Your information stays strictly private.</p>
+      </form>
+
+      <div id="confirmation" class="hidden py-6 text-center" role="status" tabindex="-1">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent text-on-accent" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+        <h3 class="mt-6 font-display text-2xl font-bold text-heading">Thanks, <span id="confName"></span>. We got your request.</h3>
+        <p class="mx-auto mt-3 max-w-md text-main">We'll review your repair list and contact you at <strong id="confContact" class="text-heading"></strong> with a clear, upfront quote.</p>
+        <button id="resetBtn" type="button" class="mt-8 rounded-lg border-2 border-line-strong px-6 py-3 font-semibold text-heading hover:border-heading">Send another request</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-darker text-on-dark-muted">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="font-display text-xl font-bold text-on-dark">Carmel Pro Handyman</p>
+      <p class="mt-2 max-w-sm text-[0.95rem]">Reliable home repairs for Carmel, Indiana homeowners.</p>
+    </div>
+    <div class="space-y-1 text-[0.95rem] md:text-right">
+      <p><a class="font-semibold text-accent hover:text-accent-hover" href="https://carmelprohandyman.com">carmelprohandyman.com</a></p>
+      <p><a class="hover:text-on-dark" href="tel:+13175550199">(317) 555-0199</a></p>
+      <p class="text-muted">&copy; 2026 Carmel Pro Handyman. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- FORM SETUP ----------------------------------------------------
+  // Paste your form endpoint here to start receiving leads by email.
+  //   Formspree:  'https://formspree.io/f/yourFormId'
+  //   Web3Forms:  'https://api.web3forms.com/submit' (and set FORM_ACCESS_KEY)
+  // While FORM_ENDPOINT is empty, the form only shows the confirmation (demo mode).
+  const FORM_ENDPOINT = '';
+  const FORM_ACCESS_KEY = '';
+  // --------------------------------------------------------------------
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  function setMenu(open) {
+    menu.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.getElementById('iconOpen').classList.toggle('hidden', open);
+    document.getElementById('iconClose').classList.toggle('hidden', !open);
+  }
+  menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const open = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // Quote form
+  const form = document.getElementById('quoteForm');
+  const confirmation = document.getElementById('confirmation');
+  const rules = {
+    name:    v => v.trim().split(/\s+/).filter(Boolean).length >= 2 ? '' : 'Enter your first and last name.',
+    phone:   v => v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length === 10 ? '' : 'Enter a 10-digit phone number, like (317) 555-0123.',
+    email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email address, like you@example.com.',
+    zip:     v => /^\d{5}$/.test(v.trim()) ? '' : 'Enter a 5-digit ZIP code, like 46032.',
+    timing:  v => v ? '' : 'Choose when you would like the work done.',
+    details: v => v.trim().length >= 10 ? '' : 'Tell us a bit about the repairs (at least 10 characters).'
+  };
+
+  function check(id) {
+    const input = document.getElementById(id);
+    const msg = rules[id](input.value);
+    const err = document.getElementById(id + '-err');
+    err.textContent = msg;
+    err.classList.toggle('hidden', !msg);
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    input.classList.toggle('border-error', !!msg);
+    input.classList.toggle('border-line-strong', !msg);
+    return !msg;
+  }
+
+  Object.keys(rules).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => check(id));
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(id); });
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const results = Object.keys(rules).map(id => [id, check(id)]);
+    const firstBad = results.find(r => !r[1]);
+    if (firstBad) { document.getElementById(firstBad[0]).focus(); return; }
+
+    const submitBtn = document.getElementById('submitBtn');
+    const formError = document.getElementById('formError');
+    formError.classList.add('hidden');
+
+    // Bots that fill the hidden field get a silent fake success and nothing is sent
+    const isBot = !!form.elements['_gotcha'].value;
+
+    if (!isBot && FORM_ENDPOINT) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      try {
+        const payload = Object.fromEntries(new FormData(form));
+        delete payload._gotcha;
+        if (FORM_ACCESS_KEY) payload.access_key = FORM_ACCESS_KEY;
+        payload.subject = 'New quote request from carmelprohandyman.com';
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error('Send failed');
+      } catch (err) {
+        formError.textContent = 'Your request was not sent. Please try again, or call (317) 555-0199.';
+        formError.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request My Quote';
+        return;
+      }
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Request My Quote';
+    } else if (!FORM_ENDPOINT) {
+      console.warn('Demo mode: set FORM_ENDPOINT in index.html to receive real submissions.');
+    }
+
+    document.getElementById('confName').textContent = document.getElementById('name').value.trim().split(/\s+/)[0];
+    document.getElementById('confContact').textContent = document.getElementById('email').value.trim();
+    form.classList.add('hidden');
+    confirmation.classList.remove('hidden');
+    confirmation.focus();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    form.reset();
+    Object.keys(rules).forEach(id => {
+      document.getElementById(id + '-err').classList.add('hidden');
+      const el = document.getElementById(id);
+      el.setAttribute('aria-invalid', 'false');
+      el.classList.remove('border-error');
+      el.classList.add('border-line-strong');
+    });
+    confirmation.classList.add('hidden');
+    form.classList.remove('hidden');
+    document.getElementById('name').focus();
+  });
+</script>
+</body>
+</html>

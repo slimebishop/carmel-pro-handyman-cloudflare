@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Carmel Pro Handyman — design tokens + shared base styles
+   Single source of truth for color. Edit a value here, run `npm run build`,
+   and every page follows.
+   ========================================================================== */
+@layer base {
+  :root {
+    /* Surfaces */
+    --color-bg-page: #F8FAFC;                      /* light page background / alternating sections */
+    --color-surface: #FFFFFF;                      /* cards, form, white sections */
+    --color-bg-dark: #0B1F38;                      /* header, hero, CTA band (deep navy) */
+    --color-bg-darker: #08162A;                    /* footer (darker navy) */
+    --color-bg-dark-hover: rgb(255 255 255 / 0.1); /* hover/active wash on navy */
+
+    /* Text */
+    --color-text-main: #334155;                    /* body copy */
+    --color-text-heading: #0B1F38;                 /* headings, labels */
+    --color-text-muted: #64748B;                   /* secondary copy, placeholders */
+    --color-text-on-dark: #FFFFFF;                 /* headings/links on navy */
+    --color-text-on-dark-muted: rgb(255 255 255 / 0.82); /* body copy on navy */
+    --color-text-on-accent: #0B1F38;               /* text sitting on amber */
+
+    /* Accent */
+    --color-accent: #F59E0B;
+    --color-accent-hover: #FBBF24;
+
+    /* Borders */
+    --color-border: #E2E8F0;                       /* cards, dividers */
+    --color-border-strong: #64748B;                /* form controls, outline buttons (3:1+ on white) */
+    --color-border-dark: rgb(255 255 255 / 0.1);   /* hairlines on navy */
+
+    /* Form error state (the one functional addition) */
+    --color-error: #B91C1C;
+    --color-error-bg: #FEF2F2;
+
+    /* Keyboard focus ring: navy on light areas, amber on navy (see below) */
+    --color-focus: var(--color-text-heading);
+
+    scroll-padding-top: 5rem;
+  }
+
+  body { font-size: 1.0625rem; line-height: 1.65; }
+
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+}
+
+/* Focus ring contrast: amber only where it sits on navy (>=7:1); navy everywhere
+   else (>=15:1 on white). Light cards inside navy sections switch back to navy. */
+.bg-dark, .bg-darker, .header-glass { --color-focus: var(--color-accent); }
+.bg-surface, .bg-page { --color-focus: var(--color-text-heading); }
+
+/* Sticky header: navy at 95% so the backdrop blur shows through */
+.header-glass { background-color: var(--color-bg-dark); }
+@supports (background-color: color-mix(in srgb, red 50%, transparent)) {
+  .header-glass { background-color: color-mix(in srgb, var(--color-bg-dark) 95%, transparent); }
+}
